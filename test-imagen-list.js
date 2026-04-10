@@ -1,0 +1,1 @@
+async function test() { const key = 'AIzaSyClaz7ZpbpOVLvSDQPSBqa4AEFMBOsbhUM'; const url = 'https://generativelanguage.googleapis.com/v1beta/models?key=' + key; const res = await fetch(url); const data = await res.json(); console.log(JSON.stringify(data.models.filter(m => m.name.includes('imagen')))); } test();

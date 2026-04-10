@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Capacity Studio — Geração de Criativos
 
-## Getting Started
+O **Capacity Studio** é uma ferramenta interna da Capacity Treinamentos diseñada para automatizar a geração de criativos para redes sociais (Instagram, WhatsApp, E-mail, LinkedIn) utilizando Inteligência Artificial.
 
-First, run the development server:
+## 🚀 Funcionalidades
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Pipeline de Eventos:** Gera copies persuasivos via Claude 3.5 Sonnet e imagens de fundo conceituais via Gemini Imagen (simulado no MVP).
+- **Pipeline Informativo:** Cria artes baseadas em dados, alertas normativos e dicas práticas utilizando templates HTML/CSS puros.
+- **Exportação Multi-formato:** Gera versões otimizadas para Feed, Story, WhatsApp e E-mail.
+- **Automação de Design:** Exporta automaticamente para PNG e organiza em pacotes ZIP.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ Stack Técnica
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Framework:** Next.js 14 (App Router)
+- **Linguagem:** TypeScript
+- **Estilização:** Tailwind CSS
+- **IA (Copy):** Anthropic Claude API (@anthropic-ai/sdk)
+- **Renderização:** Puppeteer (Headless Chrome)
+- **Compactação:** Archiver
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📋 Pré-requisitos
 
-## Learn More
+1. Node.js 18+ instalado.
+2. Chave de API da Anthropic (Claude).
+3. Chave de API da Google Gemini (opcional para o MVP, pois utiliza fallback).
 
-To learn more about Next.js, take a look at the following resources:
+## ⚙️ Instalação e Execução
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Clone o repositório ou navegue até a pasta.
+2. Instale as dependências:
+   ```bash
+   npm install
+   ```
+3. Configure as variáveis de ambiente:
+   - Crie um arquivo `.env` na raiz.
+   - Copie o conteúdo de `.env.example` e insira suas chaves.
+4. Inicie o servidor de desenvolvimento:
+   ```bash
+   npm run dev
+   ```
+5. Acesse `http://localhost:3000`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📁 Estrutura do Projeto
 
-## Deploy on Vercel
+- `app/`: Rotas e layouts do Next.js.
+- `src/pipeline/`: Lógica principal de geração e orquestração.
+- `src/templates/`: Arquivos TS que geram o HTML de cada criativo.
+- `src/prompts/`: Instruções e guias para as IAs.
+- `public/output/`: Diretório onde os arquivos gerados são salvos.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## ☁️ Deploy em Nuvem
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Para realizar o deploy em produção (ex: Vercel):
+1. Configure as variáveis de ambiente na plataforma de deploy.
+2. **Importante:** Como o Puppeteer exige um ambiente de execução robusto, recomenda-se utilizar uma rota API externa ou um serviço como `browserless.io` em produção.
+3. Altere o `LocalStorageAdapter` para um `S3StorageAdapter` (AWS S3 ou Google Cloud Storage) em `src/utils/file-manager.ts`.
+
+---
+Produzido para Capacity Treinamentos.
